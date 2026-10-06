@@ -2,6 +2,8 @@
 
 Counts the training samples for each label and marks labels with fewer than 20 samples, so you can see which classes need more data.
 
+![A table of training samples per label, with triangle marked as having fewer than 20](screenshot.png)
+
 ## Register
 
 | Field | Value |

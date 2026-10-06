@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Checks the examples: required files, identical shared modules, valid
-// JavaScript, and none of the patterns the examples must avoid.
+// Checks the examples: required files, screenshots, identical shared modules,
+// valid JavaScript, and none of the patterns the examples must avoid.
 //
 //   node scripts/check.mjs
 
@@ -10,7 +10,8 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const REQUIRED = ['index.html', 'app.js', 'studio.js', 'server.js', 'README.md'];
+const REQUIRED = ['index.html', 'app.js', 'studio.js', 'server.js', 'README.md', 'screenshot.png'];
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const SHARED = ['studio.js', 'server.js'];
 const CANONICAL = 'hello-project';
 
@@ -49,6 +50,14 @@ for (const name of examples) {
             readFileSync(copy, 'utf8') !== readFileSync(join(ROOT, CANONICAL, file), 'utf8')) {
             fail(copy, `differs from ${CANONICAL}/${file}. Copy it unchanged.`);
         }
+    }
+    const screenshot = join(dir, 'screenshot.png');
+    if (existsSync(screenshot) && !readFileSync(screenshot).subarray(0, 8).equals(PNG_SIGNATURE)) {
+        fail(screenshot, 'is not a PNG file');
+    }
+    const readme = join(dir, 'README.md');
+    if (existsSync(readme) && !/!\[[^\]\s][^\]]*\]\(screenshot\.png\)/.test(readFileSync(readme, 'utf8'))) {
+        fail(readme, "doesn't show screenshot.png with alt text, as ![What it shows](screenshot.png)");
     }
     if (!rootReadme.includes(`(${name}/)`)) fail(join(ROOT, 'README.md'), `doesn't link to ${name}/`);
 }

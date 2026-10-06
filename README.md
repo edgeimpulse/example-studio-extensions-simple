@@ -42,7 +42,7 @@ See [Test inside Studio](https://docs.edgeimpulse.com/tools/extensions/test-and-
 
 ## How the examples work
 
-Every example has the same five files:
+Every example has the same six files:
 
 | File | What it does |
 | --- | --- |
@@ -51,6 +51,7 @@ Every example has the same five files:
 | `studio.js` | Connects to Studio and calls the APIs. The same in every example. |
 | `server.js` | Serves the folder for development, with the headers Studio needs. The same in every example. |
 | `README.md` | What the example does, and how to register and run it |
+| `screenshot.png` | The example open in Studio, with made-up data |
 
 `studio.js` follows the [Studio extension contract](https://docs.edgeimpulse.com/tools/extensions/build):
 

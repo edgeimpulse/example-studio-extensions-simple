@@ -14,7 +14,7 @@ Follow its Studio contract, security rules, states, and review checklist. Don't 
 
 ## Rules for examples
 
-1. **One folder per example,** named in lowercase kebab-case after what it shows, with `index.html`, `app.js`, `studio.js`, `server.js`, and `README.md`.
+1. **One folder per example,** named in lowercase kebab-case after what it shows, with `index.html`, `app.js`, `studio.js`, `server.js`, `README.md`, and `screenshot.png`.
 2. **Copy `studio.js` and `server.js` from `hello-project` unchanged.** To fix one of them, change the copy in `hello-project`, then copy it into every example.
 3. **No dependencies.** No `package.json`, npm packages, CDNs, frameworks, bundlers, or build step. Plain HTML and ES modules that run in current browsers as they are.
 4. **Nothing from Edge Impulse except the APIs.** No API bindings (`edge-impulse-api`), Studio CSS, design system, fonts, icons, or images.
@@ -26,6 +26,7 @@ Follow its Studio contract, security rules, states, and review checklist. Don't 
 10. **Request the least role:** `readonly`, unless the example adds data (`ingestiononly`) or changes the project.
 11. **Handle every state:** loading, empty, errors (`describeError()`), missing URL parameters (`missingParams()`), and running outside Studio when a feature needs the key Studio issues, such as shared state.
 12. **Work inside Studio's sandbox.** It blocks `alert()`, `confirm()`, `prompt()`, downloads, top-level navigation, and features such as the camera, microphone, and clipboard writes, so ask questions and show results on the page.
-13. **Write the README** in the same form as the other examples: what it shows, the registration values, how to run it, the API calls it makes, and links to the docs.
-14. **Add the example** to the table in the root `README.md`.
-15. **Check it.** Run `node scripts/check.mjs` and fix everything it reports. Then test the example on its own with a project API key, and inside Studio as a development extension.
+13. **Write the README** in the same form as the other examples: what it shows, a screenshot, the registration values, how to run it, the API calls it makes, and links to the docs.
+14. **Add a screenshot** as `screenshot.png`, shown under the README's first paragraph with alt text that describes it. Capture only the extension's frame, at 720 CSS pixels wide and 2x scale, with a 1 px `#d0d7de` border, while it shows the result of the feature. Use made-up data, and make sure no API key, email address, or real project is visible.
+15. **Add the example** to the table in the root `README.md`.
+16. **Check it.** Run `node scripts/check.mjs` and fix everything it reports. Then test the example on its own with a project API key, and inside Studio as a development extension.

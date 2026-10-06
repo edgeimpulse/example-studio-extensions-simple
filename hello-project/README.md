@@ -2,6 +2,8 @@
 
 Connects to Studio and shows the project name, the API key's role, and any IDs Studio passed in the URL. It's the smallest example, and the starting point for the others.
 
+![The Hello project page, listing the project name and ID, how it connected, and the API key role and expiry](screenshot.png)
+
 ## Register
 
 | Field | Value |

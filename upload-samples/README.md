@@ -2,6 +2,8 @@
 
 Adds files to the project's dataset with the ingestion API, and shows which files were stored.
 
+![The upload form after uploading four images, with the sample ID each file was stored as](screenshot.png)
+
 ## Register
 
 | Field | Value |

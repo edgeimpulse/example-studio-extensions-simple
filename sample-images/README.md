@@ -2,6 +2,8 @@
 
 Shows the images in the training set with their file names and labels, ten at a time.
 
+![A table of ten training images of circles, squares, and triangles with their file names and labels, below Previous and Next buttons](screenshot.png)
+
 ## Register
 
 | Field | Value |

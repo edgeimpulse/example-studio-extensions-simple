@@ -2,6 +2,8 @@
 
 A note that everyone who opens the extension in the project can read and edit. It's saved in the extension's shared state, so it's the same in every browser.
 
+![The team note page, with a saved note in a text box and a Save button](screenshot.png)
+
 ## Register
 
 | Field | Value |
