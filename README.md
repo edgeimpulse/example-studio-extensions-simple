@@ -1,0 +1,1 @@
+# example-studio-extensions-simple
