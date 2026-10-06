@@ -40,6 +40,8 @@ To open the example inside Studio:
 
 See [Test inside Studio](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#test-inside-studio) for details. To use another port, run `PORT=3000 node server.js` and register that URL instead.
 
+Chromium-based browsers and Firefox treat `http://localhost` as secure, so Studio can show it in a frame. Safari blocks it as insecure content. In Safari, put an HTTPS tunnel in front of the dev server and register the tunnel's URL instead.
+
 ## How the examples work
 
 Every example has the same six files:
