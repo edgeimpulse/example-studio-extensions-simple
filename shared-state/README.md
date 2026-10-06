@@ -2,7 +2,7 @@
 
 A note that everyone who opens the extension in the project can read and edit. It's saved in the extension's shared state, so it's the same in every browser.
 
-![The team note page opened on its own with a key from the project dashboard, saying that shared state only works with the API key Studio gives the extension](screenshot.png)
+![The team note page inside Studio, with an empty Note text box, a message that nobody has saved a note yet, and a Save button](screenshot.png)
 
 ## Register
 
