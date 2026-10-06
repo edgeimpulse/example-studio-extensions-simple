@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Instructions for AI coding agents
 
 This repository holds small, self-contained examples of Edge Impulse Studio extensions for the Edge Impulse documentation. Someone should be able to read an example in a few minutes and copy it as a starting point.
@@ -29,4 +32,5 @@ Follow its Studio contract, security rules, states, and review checklist. Don't 
 13. **Write the README** in the same form as the other examples: what it shows, a screenshot, the registration values, how to run it, the API calls it makes, and links to the docs.
 14. **Add a screenshot** as `screenshot.png`, shown under the README's first paragraph with alt text that describes it. Capture only the extension's frame, at 720 CSS pixels wide and 2x scale, with a 1 px `#d0d7de` border, while it shows the result of the feature. Connect it to a real project, not mock or made-up data, and make sure no API key or email address is visible. Afterwards, remove anything the screenshot added to the project, such as uploaded samples.
 15. **Add the example** to the table in the root `README.md`.
-16. **Check it.** Run `node scripts/check.mjs` and fix everything it reports. Then test the example on its own with a project API key, and inside Studio as a development extension.
+16. **Start every file with the license header,** in a comment, as the other files do: `Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.` and `SPDX-License-Identifier: BSD-3-Clause-Clear`. Don't copy in code from other projects. Third-party code needs an open source review, and has to be listed with its license in `NOTICE`.
+17. **Check it.** Run `node scripts/check.mjs` and fix everything it reports. Then test the example on its own with a project API key, and inside Studio as a development extension.

@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Hello project
 
 Connects to Studio and shows the project name, the API key's role, and any IDs Studio passed in the URL. It's the smallest example, and the starting point for the others.

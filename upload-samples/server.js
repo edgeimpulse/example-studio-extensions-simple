@@ -1,3 +1,6 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+
 /*
  * server.js: serves this folder for local development, with the
  * Content-Security-Policy header that lets Studio frame the page.

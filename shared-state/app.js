@@ -1,3 +1,6 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+
 import { connect, context, describeError, showStatus, studioFetch, studioJson } from './studio.js';
 
 // Shared state keys: 2 to 80 characters from A-Z, a-z, 0-9, _ and -.

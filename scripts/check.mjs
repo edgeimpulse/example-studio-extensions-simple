@@ -1,6 +1,11 @@
 #!/usr/bin/env node
+
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+
 // Checks the examples: required files, screenshots, identical shared modules,
-// valid JavaScript, and none of the patterns the examples must avoid.
+// license headers, valid JavaScript, and none of the patterns the examples
+// must avoid.
 //
 //   node scripts/check.mjs
 
@@ -14,6 +19,10 @@ const REQUIRED = ['index.html', 'app.js', 'studio.js', 'server.js', 'README.md',
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const SHARED = ['studio.js', 'server.js'];
 const CANONICAL = 'hello-project';
+const HEADER = [
+    'Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.',
+    'SPDX-License-Identifier: BSD-3-Clause-Clear',
+];
 
 const FORBIDDEN = [
     [/<script[^>]*\ssrc=["']?(https?:)?\/\//i, 'loads a script from another host'],
@@ -74,6 +83,12 @@ for (const file of walk(ROOT)) {
     const rel = relative(ROOT, file);
     if (/(^|\/)(package\.json|package-lock\.json|node_modules)(\/|$)/.test(rel)) {
         fail(file, 'the examples have no dependencies, so there is no package.json or node_modules');
+    }
+    if (/\.(html|js|mjs|md|yml)$/.test(file)) {
+        const head = readFileSync(file, 'utf8').split('\n', 6).join('\n');
+        if (!HEADER.every((line) => head.includes(line))) {
+            fail(file, `doesn't start with the license header: ${HEADER.join(' ')}`);
+        }
     }
     if (!/\.(html|js|mjs)$/.test(file) || rel === 'scripts/check.mjs') continue;
 

@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Simple Edge Impulse Studio extension examples
 
 Small, complete examples of [Edge Impulse Studio extensions](https://docs.edgeimpulse.com/studio/extensions): web apps that Studio loads in an iframe inside a project. Each example is an HTML page and a short script that runs in the browser.
@@ -106,4 +109,4 @@ To add an example to this repository, follow [AGENTS.md](AGENTS.md).
 
 ## License
 
-[The Clear BSD License](LICENSE)
+[The Clear BSD License](LICENSE). The repository contains no third-party code. See [NOTICE](NOTICE).

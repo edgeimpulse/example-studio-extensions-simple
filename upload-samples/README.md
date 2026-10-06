@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Upload samples
 
 Adds files to the project's dataset with the ingestion API, and shows which files were stored.

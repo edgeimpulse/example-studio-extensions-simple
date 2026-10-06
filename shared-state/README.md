@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Shared state
 
 A note that everyone who opens the extension in the project can read and edit. It's saved in the extension's shared state, so it's the same in every browser.

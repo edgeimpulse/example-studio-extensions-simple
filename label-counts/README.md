@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Label counts
 
 Counts the training samples for each label and marks labels with fewer than 20 samples, so you can see which classes need more data.

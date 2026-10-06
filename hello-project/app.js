@@ -1,3 +1,6 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+
 import { connect, context, describeError, el, showStatus, studioJson } from './studio.js';
 
 const details = document.getElementById('details');

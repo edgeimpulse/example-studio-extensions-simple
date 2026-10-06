@@ -1,3 +1,6 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
 # Learning block data
 
 Lists the files a learning block wrote to `/home/custom_data` during training, and shows the one you pick: images as images, text and JSON as text, and the size of anything else.

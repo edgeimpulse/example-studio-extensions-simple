@@ -1,3 +1,6 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+
 /*
  * studio.js: connects a web page to Edge Impulse Studio. Plain JavaScript,
  * no dependencies. Every example has the same copy of this file.
