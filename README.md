@@ -40,7 +40,24 @@ To open the example inside Studio:
 
 See [Test inside Studio](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#test-inside-studio) for details. To use another port, run `PORT=3000 node server.js` and register that URL instead.
 
-Chromium-based browsers and Firefox treat `http://localhost` as secure, so Studio can show it in a frame. Safari blocks it as insecure content. In Safari, put an HTTPS tunnel in front of the dev server and register the tunnel's URL instead.
+### Use an HTTPS tunnel
+
+Chromium-based browsers and Firefox treat `http://localhost` as secure, so Studio can show it in a frame. Safari blocks it as insecure content. To test in any browser, put an HTTPS tunnel in front of the dev server and register the tunnel's URL instead of `http://localhost:8080/`.
+
+For example, with a [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), which needs [`cloudflared`](https://developers.cloudflare.com/tunnel/downloads/) but no account:
+
+```sh
+node server.js
+# In a second terminal:
+cloudflared tunnel --url http://localhost:8080
+```
+
+`cloudflared` prints a URL such as `https://random-words.trycloudflare.com`. Set it as the URL of your development extension, then open the extension in Studio. `server.js` doesn't need any changes, because its headers pass through the tunnel.
+
+- **The URL changes** every time you start a Quick Tunnel, so you have to update the extension's URL, and Studio asks you to grant access again. For a URL that stays the same, [create a named tunnel](https://developers.cloudflare.com/tunnel/get-started/) on your own domain.
+- **Anyone with the URL can open the page** while the tunnel runs. The dev server only serves the example's folder, and the API key never goes through the tunnel: Studio passes it to the page with `postMessage`, and the page calls the Edge Impulse APIs directly. Stop the tunnel when you're done.
+- **Nothing can come before the page.** Studio can't frame a warning or sign-in page, so don't use a tunnel that shows one first, or an option such as `--allowed-mail` that adds one.
+- **Company networks often block tunnel services.** If yours does, test in a Chromium-based browser or Firefox with `http://localhost` instead.
 
 ## How the examples work
 
