@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Label counts</title>
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Label counts</h1>
+        <p>Training samples per label. Labels with fewer than 20 samples are marked.</p>
+        <p id="status" role="status" hidden></p>
+        <table id="counts" hidden>
+            <thead>
+                <tr><th scope="col">Label</th><th scope="col">Samples</th><th scope="col">Note</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <p id="summary" hidden></p>
+    </main>
+</body>
+</html>

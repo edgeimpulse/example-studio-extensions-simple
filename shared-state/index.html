@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team note</title>
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Team note</h1>
+        <p>A note that everyone who opens this extension in the project can read and edit.</p>
+        <p id="status" role="status" hidden></p>
+        <form id="editor" hidden>
+            <p id="saved"></p>
+            <p>
+                <label>Note<br><textarea id="text" rows="8" cols="60" maxlength="10000"></textarea></label>
+            </p>
+            <p><button type="submit" id="save">Save</button></p>
+        </form>
+        <div id="conflict" role="alert" hidden>
+            <p>Someone else saved the note after you loaded it.</p>
+            <p>
+                <button type="button" id="load-theirs">Load their note</button>
+                <button type="button" id="overwrite">Overwrite with mine</button>
+            </p>
+        </div>
+    </main>
+</body>
+</html>
