@@ -2,7 +2,7 @@
 
 Lists the files a learning block wrote to `/home/custom_data` during training, and shows the one you pick: images as images, text and JSON as text, and the size of anything else.
 
-![Three files from a learning block, with scores.csv opened as text below the list](screenshot.png)
+![Three files a learning block wrote during training, with validation.png open below the list, a chart of validation F1, precision, and recall per epoch](screenshot.png)
 
 ## Register
 

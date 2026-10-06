@@ -51,7 +51,7 @@ Every example has the same six files:
 | `studio.js` | Connects to Studio and calls the APIs. The same in every example. |
 | `server.js` | Serves the folder for development, with the headers Studio needs. The same in every example. |
 | `README.md` | What the example does, and how to register and run it |
-| `screenshot.png` | The example open in Studio, with made-up data |
+| `screenshot.png` | The example connected to a real project |
 
 `studio.js` follows the [Studio extension contract](https://docs.edgeimpulse.com/tools/extensions/build):
 

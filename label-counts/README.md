@@ -2,7 +2,7 @@
 
 Counts the training samples for each label and marks labels with fewer than 20 samples, so you can see which classes need more data.
 
-![A table of training samples per label, with triangle marked as having fewer than 20](screenshot.png)
+![A table of training samples per label in a rock-paper-scissors project, Rock 81, Scissors 95, and Paper 116, with none under 20](screenshot.png)
 
 ## Register
 

@@ -2,7 +2,7 @@
 
 Adds files to the project's dataset with the ingestion API, and shows which files were stored.
 
-![The upload form after uploading four images, with the sample ID each file was stored as](screenshot.png)
+![The upload form after uploading four images to the testing set, with the sample ID each file was stored as](screenshot.png)
 
 ## Register
 
@@ -29,7 +29,7 @@ Open http://localhost:8080/ and paste a project API key with one of those roles,
 `POST {ingestionHost}/api/{category}/files` with multipart form data, one `data` entry per file:
 
 - `category` is `training`, `testing`, or `split`, which divides the files between the sets using the project's split percentages. The ingestion API also has `validation`, if the project has an explicit validation set, and `post-processing`.
-- The `x-label` header sets the label of every file. Without it, the ingestion API takes the label from the start of each file name, such as `idle` from `idle.01.wav`. Header values must be ASCII, so the page checks the label first.
+- The `x-label` header sets the label of every file. Without it, the ingestion API takes the label from the start of each file name, such as `idle` from `idle.01.wav`. Header values must be ASCII, so the page checks the label first. In an object detection project, an image's label comes from its bounding boxes, so uploaded images have no label (`-`) until you draw boxes.
 - The page doesn't set `Content-Type`, so the browser adds the multipart boundary.
 - The response is JSON sent as `text/plain`. A `200` doesn't mean every file was stored, so the page checks `success` for each entry in `files`.
 

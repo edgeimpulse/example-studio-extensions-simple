@@ -2,7 +2,7 @@
 
 Shows the images in the training set with their file names and labels, ten at a time.
 
-![A table of ten training images of circles, squares, and triangles with their file names and labels, below Previous and Next buttons](screenshot.png)
+![A table of the first ten of 300 training images, each a hand making the paper gesture, with their file names and labels, below Previous and Next buttons](screenshot.png)
 
 ## Register
 
@@ -24,7 +24,7 @@ Open http://localhost:8080/ and paste a project API key from the **Keys** tab of
 
 ## How it works
 
-1. `GET /v1/api/{projectId}/raw-data?category=training&dataType=image&excludeSensors=true&limit=10&offset=0` (`listSamples`) returns a page of `samples` and the `totalCount`.
+1. `GET /v1/api/{projectId}/raw-data?category=training&dataType=image&limit=10&offset=0` (`listSamples`) returns a page of `samples` and the `totalCount`. An image sample has `chartType` set to `image`. Don't add `excludeSensors=true`, because then image samples report `table` instead.
 2. For each sample, `GET /v1/api/{projectId}/raw-data/{sampleId}/image` (`getSampleAsImage`) returns the image.
 
 The image endpoint needs the API key in the `x-api-key` header, so an `<img src>` pointing at it can't load it. The page fetches each image with the key, turns it into an object URL with `URL.createObjectURL()`, and frees the URLs of the previous page with `URL.revokeObjectURL()`. Audio works the same way with `/raw-data/{sampleId}/wav` and an `<audio>` element.

@@ -23,7 +23,7 @@ async function showPage(newOffset) {
         const query = new URLSearchParams({
             category: 'training',
             dataType: 'image',
-            excludeSensors: 'true',
+            // Don't add excludeSensors=true. It makes image samples report chartType 'table'.
             limit: String(PAGE_SIZE),
             offset: String(newOffset),
         });
