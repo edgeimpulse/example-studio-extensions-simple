@@ -80,27 +80,6 @@ It exports `connect()`, `studioFetch()`, `studioJson()`, `ingestionFetch()`, `de
 
 The pages render data from the APIs as text, never as HTML, and never store the API key.
 
-### Response headers
-
-`server.js` sends this Content Security Policy, shown on several lines here:
-
-```text
-default-src 'self';
-base-uri 'self';
-connect-src 'self' https://studio.edgeimpulse.com https://ingestion.edgeimpulse.com;
-form-action 'self';
-frame-ancestors 'self' https://studio.edgeimpulse.com;
-img-src 'self' data: blob:;
-media-src 'self' blob:;
-object-src 'none';
-script-src 'self';
-style-src 'self' 'unsafe-inline'
-```
-
-It's stricter than the [recommended policy](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#set-response-headers), because the examples load nothing from other hosts and only call the APIs. If you add the API bindings, job monitoring over websockets, or anything else from another host, switch to the recommended policy and add the origins you need. `server.js` also sends `Referrer-Policy: no-referrer` and `X-Content-Type-Options: nosniff`, and never `X-Frame-Options`, which would stop Studio from framing the page.
-
-For a private Studio deployment, set `STUDIO_ORIGIN` and `INGESTION_ORIGIN` when you start the server, and add the same origins to `TRUSTED_ORIGINS` in `studio.js`.
-
 ## Deploy
 
 `server.js` is for development. In production, serve the folder from any HTTPS static host that can set response headers, send the same headers, and register the HTTPS URL. See [Deploy](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#deploy).
