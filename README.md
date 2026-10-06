@@ -1,10 +1,6 @@
 # Simple Edge Impulse Studio extension examples
 
-Small, complete examples of [Edge Impulse Studio extensions](https://docs.edgeimpulse.com/studio/extensions): web apps that Studio loads in an iframe inside a project. Each example is an HTML page and a short script that run in the browser as they are.
-
-- **No dependencies and no build step.** No npm packages, frameworks, or CDNs.
-- **Nothing from Edge Impulse but the APIs.** The examples call the Studio and ingestion APIs with `fetch`. They don't use the API bindings, Studio's CSS, or the Edge Impulse design system.
-- **No styling,** so the code shows only how the page talks to Studio.
+Small, complete examples of [Edge Impulse Studio extensions](https://docs.edgeimpulse.com/studio/extensions): web apps that Studio loads in an iframe inside a project. Each example is an HTML page and a short script that runs in the browser.
 
 Copy the example closest to your tool, then build on it with any language, framework, or styling.
 
