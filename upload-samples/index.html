@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload samples</title>
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Upload samples</h1>
+        <p id="status" role="status" hidden></p>
+        <form id="upload" hidden>
+            <p>
+                <label>Files<br><input type="file" id="files" multiple required></label>
+            </p>
+            <p>
+                <label>Label<br><input type="text" id="label" autocomplete="off"></label><br>
+                Leave blank to take the label from each file name, such as <code>idle</code> from <code>idle.01.wav</code>.
+            </p>
+            <p>
+                <label>Category<br>
+                    <select id="category">
+                        <option value="training">Training</option>
+                        <option value="testing">Testing</option>
+                        <option value="split">Split using the project's settings</option>
+                    </select>
+                </label>
+            </p>
+            <p><button type="submit">Upload</button></p>
+        </form>
+        <ul id="results"></ul>
+    </main>
+</body>
+</html>

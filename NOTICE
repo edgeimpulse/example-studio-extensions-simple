@@ -1,0 +1,23 @@
+Simple Edge Impulse Studio extension examples
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+
+Everything in this repository is licensed under the Clear BSD License
+(SPDX-License-Identifier: BSD-3-Clause-Clear). See LICENSE.
+
+Every source and documentation file starts with a copyright and
+SPDX-License-Identifier header. The screenshot.png files can't hold a header.
+They're screenshots of the examples, taken by Edge Impulse, and are under the
+same copyright and license.
+
+Third-party software
+--------------------
+
+This repository contains no third-party code and has no dependencies. The
+examples run in the browser as they are, and server.js and scripts/check.mjs
+use only Node.js built-in modules.
+
+The workflow in .github/workflows/check.yml runs these GitHub Actions in CI.
+They aren't part of the examples and aren't distributed with them:
+
+- actions/checkout (MIT License)
+- actions/setup-node (MIT License)

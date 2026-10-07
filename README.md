@@ -1,0 +1,101 @@
+<!-- Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
+# Simple Edge Impulse Studio extension examples
+
+Small, complete examples of [Edge Impulse Studio extensions](https://docs.edgeimpulse.com/studio/extensions): web apps that Studio loads in an iframe inside a project. Each example is an HTML page and a short script that runs in the browser.
+
+Copy the example closest to your tool, then build on it with any language, framework, or styling.
+
+## Examples
+
+| Example | What it shows | Location | Role |
+| --- | --- | --- | --- |
+| [hello-project](hello-project/) | Connecting to Studio, and the connect form for running the page on its own | `project` | `readonly` |
+| [label-counts](label-counts/) | Calling the Studio API: counting training samples per label and flagging labels with fewer than 20 | `data_acquisition` | `readonly` |
+| [sample-images](sample-images/) | Showing sample images, which need the API key, a page at a time | `data_acquisition` | `readonly` |
+| [upload-samples](upload-samples/) | Adding files to the dataset with the ingestion API | `data_acquisition` | `ingestiononly` |
+| [shared-state](shared-state/) | Saving a note the whole team shares, and handling conflicting saves | `project` | `readonly` |
+| [learn-block-data](learn-block-data/) | Reading files that a learning block wrote during training | `learn_block` | `readonly` |
+
+*Location* and *Role* are the `navbarLocation` and `requiredApiKeyRole` to [register](https://docs.edgeimpulse.com/studio/extensions#registration-fields) the example with.
+
+## Run an example
+
+You need Node.js 18 or later, only to serve the files.
+
+```sh
+git clone https://github.com/edgeimpulse/example-studio-extensions-simple.git
+cd example-studio-extensions-simple/hello-project
+node server.js
+```
+
+Open http://localhost:8080/ and paste a project API key from the **Keys** tab of the project dashboard. The page keeps the key in memory only, so reloading the page forgets it.
+
+To open the example inside Studio:
+
+1. [Register an extension](https://docs.edgeimpulse.com/studio/extensions#register-an-extension) with the URL `http://localhost:8080/`, **Project** visibility, the location and role from the table above, and the authentication method `api_key_via_postmessage`.
+2. Add it to your project from **Extensions**, and open it.
+
+See [Test inside Studio](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#test-inside-studio) for details. To use another port, run `PORT=3000 node server.js` and register that URL instead.
+
+### Use an HTTPS tunnel
+
+Chromium-based browsers and Firefox treat `http://localhost` as secure, so Studio can show it in a frame. Safari blocks it as insecure content. To test in any browser, put an HTTPS tunnel in front of the dev server and register the tunnel's URL instead of `http://localhost:8080/`. `server.js` doesn't need any changes, because its headers pass through the tunnel.
+
+- **Anyone with the URL can open the page** while the tunnel runs. The dev server only serves the example's folder, and the API key never goes through the tunnel: Studio passes it to the page with `postMessage`, and the page calls the Edge Impulse APIs directly. Stop the tunnel when you're done.
+- **Nothing can come before the page.** Studio can't frame a warning or sign-in page, so don't use a tunnel that shows one first.
+- **Company networks often block tunnel services.** If yours does, test in a Chromium-based browser or Firefox with `http://localhost` instead.
+
+## How the examples work
+
+Every example has the same six files:
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The page |
+| `app.js` | What the example does |
+| `studio.js` | Connects to Studio and calls the APIs. The same in every example. |
+| `server.js` | Serves the folder for development, with the headers Studio needs. The same in every example. |
+| `README.md` | What the example does, and how to register and run it |
+| `screenshot.png` | The example connected to a real project |
+
+`studio.js` follows the [Studio extension contract](https://docs.edgeimpulse.com/tools/extensions/build):
+
+- It reads the context Studio adds to the URL: `projectId`, `impulseId`, `dspId`, `learnId`, `studioHost`, `ingestionHost`, and `sharedState`.
+- Inside Studio (`apiKey=__POSTMESSAGE__`), it asks Studio for the API key with `postMessage`, and accepts the reply only from the Studio page that frames it.
+- Opened on its own, it shows a form for a project API key, with optional Studio and ingestion hosts under **Advanced**.
+- It sends the key only to `https://` Edge Impulse hosts, to `localhost` while the page itself runs on `localhost`, and to exact origins you add to `TRUSTED_ORIGINS` at the top of the file.
+- It tells Studio the page height, so Studio sizes the frame to fit.
+
+It exports `connect()`, `studioFetch()`, `studioJson()`, `ingestionFetch()`, `describeError()`, `context`, `missingParams()`, `showStatus()`, and `el()`, a small helper that creates elements and adds API data as text. Give the fetch functions a path from the API reference, such as `/api/${projectId}/raw-data`: `studioFetch()` adds `{studioHost}/v1`, and `ingestionFetch()` adds `{ingestionHost}`.
+
+The pages render data from the APIs as text, never as HTML, and never store the API key.
+
+## Deploy
+
+`server.js` is for development. In production, serve the folder from any HTTPS static host that can set response headers, send the same headers, and register the HTTPS URL. See [Deploy](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy#deploy).
+
+## Build an extension with an AI agent
+
+The `ei-build-studio-extensions` [Agent Skill](https://docs.edgeimpulse.com/tools/agent-skills) teaches an AI coding agent how to build Studio extensions in any framework:
+
+```sh
+npx skills add edgeimpulse/agent-tools --skill ei-build-studio-extensions
+```
+
+To add an example to this repository, follow [AGENTS.md](AGENTS.md).
+
+## Learn more
+
+- [Studio extensions](https://docs.edgeimpulse.com/studio/extensions): what extensions are, and how to register them
+- [Build an extension](https://docs.edgeimpulse.com/tools/extensions/build): the context, the API key, the iframe, and security
+- [Call Edge Impulse APIs](https://docs.edgeimpulse.com/tools/extensions/api-access)
+- [Shared state](https://docs.edgeimpulse.com/tools/extensions/shared-state)
+- [Test and deploy](https://docs.edgeimpulse.com/tools/extensions/test-and-deploy)
+- [Studio API reference](https://docs.edgeimpulse.com/apis/studio) and [OpenAPI spec](https://studio.edgeimpulse.com/openapi.yml)
+- [Ingestion API reference](https://docs.edgeimpulse.com/apis/ingestion)
+
+## License
+
+[The Clear BSD License](LICENSE). The repository contains no third-party code. See [NOTICE](NOTICE).
