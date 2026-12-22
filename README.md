@@ -7,8 +7,6 @@ Small, complete examples of [Edge Impulse Studio extensions](https://docs.edgeim
 
 Copy the example closest to your tool, then build on it with any language, framework, or styling.
 
-For fully styled examples that look and feels like Edge Impulse, see https://github.com/edgeimpulse/example-studio-extension
-
 ## Examples
 
 | Example | What it shows | Location | Role |
